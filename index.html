@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>苗栗極致旅遊指南 | Miaoli Travel Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            font-size: 18px;
+            background-color: #FFF7ED;
+        }
+        
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-shadow:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .btn-smart {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        
+        img {
+            object-fit: cover;
+            width: 100%;
+            height: 200px;
+            background-color: #e2e8f0;
+        }
+
+        /* 讀取中的動畫效果 */
+        .img-loading {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- 導航列 -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur shadow-md py-4">
+        <div class="container mx-auto px-4 flex flex-wrap justify-between items-center">
+            <h1 class="text-2xl font-bold text-orange-600 flex items-center">
+                <i class="fas fa-map-marked-alt mr-2"></i> 苗栗慢活之旅
+            </h1>
+            <div class="flex space-x-2 overflow-x-auto pb-1 md:pb-0">
+                <a href="#attractions" class="px-4 py-2 bg-green-100 text-green-800 rounded-full hover:bg-green-200 transition whitespace-nowrap">⛰️ 必遊景點</a>
+                <a href="#restaurants" class="px-4 py-2 bg-orange-100 text-orange-800 rounded-full hover:bg-orange-200 transition whitespace-nowrap">🍽️ 特色餐廳</a>
+                <a href="#snacks" class="px-4 py-2 bg-yellow-100 text-yellow-800 rounded-full hover:bg-yellow-200 transition whitespace-nowrap">🍡 在地小吃</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-r from-teal-500 to-emerald-600 text-white py-16 px-4 text-center">
+        <div class="container mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">探索山城之美</h2>
+            <p class="text-xl md:text-2xl opacity-90 max-w-2xl mx-auto">
+                為您精選 15 個絕美景點、15 間口碑餐廳、15 樣必吃點心。<br>
+                所有圖片皆透過即時搜尋引擎抓取，呈現最真實風貌。
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 space-y-16">
+
+        <!-- 景點區 -->
+        <section id="attractions">
+            <div class="flex items-center mb-8">
+                <div class="w-2 h-10 bg-green-500 mr-4 rounded"></div>
+                <h3 class="text-3xl font-bold text-gray-800">⛰️ 苗栗推薦景點 (15選)</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="attractions-list">
+                <!-- JS will inject content here -->
+            </div>
+        </section>
+
+        <!-- 餐廳區 -->
+        <section id="restaurants">
+            <div class="flex items-center mb-8">
+                <div class="w-2 h-10 bg-orange-500 mr-4 rounded"></div>
+                <h3 class="text-3xl font-bold text-gray-800">🍽️ 苗栗特色餐廳 (15選)</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="restaurants-list">
+                <!-- JS will inject content here -->
+            </div>
+        </section>
+
+        <!-- 小吃區 -->
+        <section id="snacks">
+            <div class="flex items-center mb-8">
+                <div class="w-2 h-10 bg-yellow-500 mr-4 rounded"></div>
+                <h3 class="text-3xl font-bold text-gray-800">🍡 必吃小吃與伴手禮 (15選)</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="snacks-list">
+                <!-- JS will inject content here -->
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white py-12 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-xl mb-4">祝您在苗栗有一趟美好的旅程！</p>
+            <p class="text-gray-400 text-sm">圖片技術說明：本頁面採用 Bing 搜尋引擎即時縮圖技術，顯示之圖片為網路上該地點的公開索引縮圖。</p>
+        </div>
+    </footer>
+
+    <script>
+        // 資料庫
+        const data = {
+            attractions: [
+                { name: "勝興車站", desc: "西部縱貫鐵路最高點，懷舊木造車站，充滿日式風情。", keyword: "Shengxing Station" },
+                { name: "龍騰斷橋", desc: "見證歷史震災的紅磚拱橋遺跡，苗栗最具代表性的地標。", keyword: "Longteng Bridge" },
+                { name: "舊山線鐵道自行車", desc: "騎乘Rail Bike穿越隧道與高空鐵橋，需提前預約。", keyword: "Old Mountain Line Rail Bike" },
+                { name: "天空之城", desc: "隱身山林中的歐式古堡餐廳，藤蔓纏繞，拍照絕美。", keyword: "Chateau in the Air Miaoli" },
+                { name: "卓也小屋", desc: "結合藍染體驗與蔬食料理的茅草屋園區，古色古香。", keyword: "Zhuo Ye Cottage" },
+                { name: "南庄老街", desc: "桂花巷漫步，感受客家與原住民交織的山城文化。", keyword: "Nanzhuang Old Street" },
+                { name: "飛牛牧場", desc: "廣闊草原與乳牛互動，適合親子同遊的自然農場。", keyword: "Flying Cow Ranch" },
+                { name: "功維敘隧道", desc: "百年隧道變身七彩霓虹燈光走廊，夢幻好走。", keyword: "Gongweixu Tunnel" },
+                { name: "後龍好望角", desc: "巨大風力發電機與無敵海景，看火車經過的絕佳點。", keyword: "Cape of Good Hope Miaoli" },
+                { name: "蘇維拉莊園", desc: "童話般的蘑菇屋與超長溜滑梯，坐擁南庄山景。", keyword: "Sud Vista" },
+                { name: "莫內秘密花園", desc: "專為拍照打造的婚紗基地，多種風格場景一次拍個夠。", keyword: "Monet's Secret Garden Miaoli" },
+                { name: "華陶窯", desc: "台灣首座現代柴燒窯，紅磚建築與園林造景極具美感。", keyword: "Hwa Tao Yao" },
+                { name: "獅頭山風景區", desc: "橫跨竹苗的佛教聖地，有多條古道可健行。", keyword: "Lion's Head Mountain" },
+                { name: "銅鑼茶廠", desc: "追火車、看茶園，充滿文青氣息的觀光茶廠。", keyword: "Tongluo Tea Factory" },
+                { name: "通霄神社", desc: "保留完整的日治時期神社鳥居與參道，清幽寧靜。", keyword: "Tongxiao Shrine" }
+            ],
+            restaurants: [
+                { name: "賴新魁麵館", desc: "三義必吃客家麵食，粄條Q彈，大骨湯頭濃郁。", keyword: "Lai Xin Kui Noodle" },
+                { name: "金榜麵館", desc: "與賴新魁齊名，份量巨大，CP值極高的傳統客家味。", keyword: "Jinbang Noodle" },
+                { name: "棗莊古藝庭園膳坊", desc: "以紅棗入菜的特色料理，還有可愛動物區可餵食。", keyword: "Zao Zhuang Restaurant" },
+                { name: "漫步雲端森林廚房", desc: "紅色古堡造型餐廳，提供精緻西式料理與自助吧。", keyword: "Walk in the Cloud Castle Miaoli" },
+                { name: "綠葉方舟", desc: "被綠色藤蔓包圍的森林餐廳，享受芬多精的用餐環境。", keyword: "Green Ark Miaoli" },
+                { name: "范頭家客家餐廳", desc: "結合傳統與創新的客家菜，裝潢時尚，聚餐首選。", keyword: "Fan Tou Jia Restaurant" },
+                { name: "秀菊小吃坊", desc: "公館在地老店，招牌悶筍與小炒，白飯殺手。", keyword: "Xiuju Hakka Food" },
+                { name: "斗煥坪水餃館", desc: "頭份傳奇名店，必點「雜不囉嗦」滷味與蔥油餅。", keyword: "Douhuanping Dumpling" },
+                { name: "桐花村", desc: "薰衣草森林旗下品牌，環境優雅的客家料理。", keyword: "Tung Hakka Cuisine" },
+                { name: "鍾鼎山林", desc: "位於薑麻園，邊泡腳邊吃火鍋，欣賞雲海美景。", keyword: "Zhong Ding Shan Lin" },
+                { name: "雲水度假森林", desc: "落羽松秘境餐廳，秋季時景色如畫。", keyword: "Cloud Water Resort" },
+                { name: "鱺魚小吃店", desc: "明德水庫旁，專賣活魚多吃，魚肉鮮嫩。", keyword: "Mingde Reservoir Fish Restaurant" },
+                { name: "駱師父御宴餐廳", desc: "大火快炒的川客料理，招牌香酥鴨是一絕。", keyword: "Master Luo Restaurant" },
+                { name: "鶴山飯館", desc: "復古裝潢的國宴級客家菜，適合家族聚餐。", keyword: "Heshan Restaurant" },
+                { name: "上癮餐酒館", desc: "竹南高評價餐酒館，氣氛佳，義大利麵與調酒都在水準之上。", keyword: "Obsession Bistro Zhunan" }
+            ],
+            snacks: [
+                { name: "江記舊記餛飩", desc: "苗栗市必吃，皮薄餡大，搭配特製醬料。", keyword: "Jiang Ji Wonton Miaoli" },
+                { name: "阿蘭姊水晶餃", desc: "在地人的早餐，口感Q彈的水晶餃，淋上辣醬更對味。", keyword: "Alan Sister Crystal Dumpling" },
+                { name: "小木屋水晶餃", desc: "南苗市場老店，現做現煮，皮Q肉香。", keyword: "Wooden House Crystal Dumpling" },
+                { name: "桂花巷花茶湯圓", desc: "南庄老街招牌，桂花釀加上Q軟湯圓與水果。", keyword: "Osmanthus Ice Dumpling Nanzhuang" },
+                { name: "丈母娘豆干", desc: "南庄特產，薄片豆干淋上獨家蒜味滷汁，越嚼越香。", keyword: "Mother in law Dried Tofu" },
+                { name: "原豆粹食", desc: "質感豆乳專賣店，豆花綿密，日式風格。", keyword: "Yuan Dou Cui Shi" },
+                { name: "瑞盛客家米食", desc: "販售燒麻糬、包餡麻糬，傳承三代的古早味。", keyword: "Ruisheng Hakka Mochi" },
+                { name: "曾記餡餅", desc: "頭份排隊名店，像棒球一樣大的餡餅，內餡多汁。", keyword: "Zeng Ji Pie Toufen" },
+                { name: "一口香餡餅", desc: "多種口味可選，皮薄酥脆，下午茶好選擇。", keyword: "Yi Kou Xiang Pie" },
+                { name: "清安豆腐街", desc: "洗水坑老街，聚集多家特色臭豆腐與豆製品。", keyword: "Qingan Tofu Street" },
+                { name: "垂坤食品", desc: "苑裡必買伴手禮，大包裝零食便宜又好吃。", keyword: "Chuei Kun Food" },
+                { name: "錦香餅舖", desc: "百年老店，招牌肚臍餅（綠豆凸）是苗栗代表性糕點。", keyword: "Jin Xiang Bakery Miaoli" },
+                { name: "耕牛園炸雞", desc: "苑裡秒殺炸雞，市場內的酥脆多汁美味。", keyword: "Geng Niu Yuan Fried Chicken" },
+                { name: "天美重肉圓", desc: "竹南特色肉圓，皮Q餡多，加上蒜泥超讚。", keyword: "Tian Mei Meatball" },
+                { name: "廟口阿嬤臭豆腐", desc: "通霄必吃，酥脆臭豆腐配上酸菜，口味獨特。", keyword: "Grandma Stinky Tofu Tongxiao" }
+            ]
+        };
+
+        // 產生卡片的函數
+        function createCard(item, type) {
+            // Bing Image Direct 技術
+            // 使用 Bing 的縮圖服務，加上 '苗栗' 增加精準度
+            // w=600, h=400, c=7 (Smart Crop)
+            const searchQuery = `${item.name} 苗栗 ${type === 'restaurant' || type === 'snack' ? '美食' : '景點'}`;
+            const bingImgUrl = `https://tse1.mm.bing.net/th?q=${encodeURIComponent(searchQuery)}&w=600&h=400&c=7&rs=1&p=0`;
+            
+            // 智慧連結產生
+            const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(item.name + ' 網紅介紹')}`;
+            const googleImageSearchUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(item.name + ' 苗栗')}`;
+            const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.name + ' 苗栗')}`;
+
+            return `
+                <div class="bg-white rounded-2xl card-shadow overflow-hidden flex flex-col h-full border border-gray-100">
+                    <div class="relative group">
+                        <img 
+                            src="${bingImgUrl}" 
+                            alt="${item.name} 實景縮圖" 
+                            class="w-full h-48 object-cover transition-transform duration-500 hover:scale-110 img-loading"
+                            onload="this.classList.remove('img-loading')"
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x400/orange/white?text=${encodeURIComponent(item.name)}';"
+                        >
+                        <div class="absolute top-2 right-2 bg-black/60 text-white text-xs px-2 py-1 rounded">
+                            Bing 搜尋直連
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 flex-grow flex flex-col">
+                        <h4 class="text-2xl font-bold mb-2 text-gray-800">${item.name}</h4>
+                        <p class="text-gray-600 mb-6 text-lg flex-grow leading-relaxed">${item.desc}</p>
+                        
+                        <div class="space-y-3 mt-auto">
+                            <a href="${googleImageSearchUrl}" target="_blank" class="btn-smart bg-blue-100 text-blue-700 hover:bg-blue-200">
+                                <i class="fas fa-camera"></i> 查看真實照片 (Google)
+                            </a>
+                            <div class="flex space-x-2">
+                                <a href="${googleSearchUrl}" target="_blank" class="btn-smart flex-1 bg-pink-100 text-pink-700 hover:bg-pink-200">
+                                    <i class="fas fa-search"></i> 網紅介紹
+                                </a>
+                                <a href="${mapUrl}" target="_blank" class="btn-smart flex-1 bg-green-100 text-green-700 hover:bg-green-200">
+                                    <i class="fas fa-location-arrow"></i> 導航
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 渲染頁面
+        document.getElementById('attractions-list').innerHTML = data.attractions.map(item => createCard(item, 'attraction')).join('');
+        document.getElementById('restaurants-list').innerHTML = data.restaurants.map(item => createCard(item, 'restaurant')).join('');
+        document.getElementById('snacks-list').innerHTML = data.snacks.map(item => createCard(item, 'snack')).join('');
+
+    </script>
+</body>
+</html>
